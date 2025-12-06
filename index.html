@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодние загадки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Marck+Script&family=Neucha&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Neucha', cursive;
+            background: linear-gradient(135deg, #0c3a2d 0%, #12513a 25%, #0d2d24 50%, #093023 75%, #051e17 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="50" cy="50" r="20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Анимированный заголовок */
+        .title-container {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .title {
+            font-family: 'Marck Script', cursive;
+            font-size: 4.5rem;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px #ff9800, 0 0 20px #ff5722;
+            margin-bottom: 10px;
+            position: relative;
+            animation: titleGlow 3s infinite alternate, titleFloat 5s infinite ease-in-out;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px #ff9800, 0 0 20px #ff5722; }
+            50% { text-shadow: 0 0 15px #ffeb3b, 0 0 30px #ff9800, 0 0 40px #ff5722; }
+        }
+        
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: #b2ebf2;
+            margin-top: -10px;
+        }
+        
+        /* История Деда Мороза */
+        .history-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .history-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #ffeb3b, #4caf50);
+        }
+        
+        .section-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            color: #ffcc80;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .history-content {
+            font-size: 1.4rem;
+            line-height: 1.6;
+
+
+text-align: justify;
+            color: #e0f7fa;
+        }
+        
+        .history-highlight {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+        
+        /* Загадки */
+        .riddles-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .riddle {
+            background: rgba(13, 61, 43, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff9800;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+        
+        .riddle.active {
+            opacity: 1;
+            border-left-color: #4caf50;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .riddle-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #81c784;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .riddle-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .riddle-text {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .answer {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1.3rem;
+            color: #e0f7fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .answer:hover {
+            background: rgba(255, 193, 7, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .answer.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+            color: #c8e6c9;
+        }
+        
+        .answer.wrong {
+            background: rgba(244, 67, 54, 0.3);
+            border-color: #f44336;
+            color: #ffcdd2;
+        }
+        
+        .answer.selected {
+            animation: pulse 0.5s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .answer.correct.selected {
+            animation: correctPulse 0.7s;
+        }
+        
+        @keyframes correctPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        /* Уведомление о завершении */
+        .notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border: 3px solid #ffeb3b;
+            max-width: 500px;
+            width: 90%;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .notification.show {
+            transform: translate(-50%, -50%) scale(1);
+
+
+}
+        
+        .notification-title {
+            font-family: 'Marck Script', cursive;
+            font-size: 3rem;
+            color: #ffeb3b;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .notification-text {
+            font-size: 1.5rem;
+            color: #e0f7fa;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .notification-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ffeb3b;
+            animation: spin 3s infinite linear;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Новогодние украшения */
+        .decoration {
+            position: absolute;
+            z-index: -1;
+        }
+        
+        .snowflake {
+            position: fixed;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.7rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .history-content, .riddle-text {
+                font-size: 1.2rem;
+            }
+            
+            .answers {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .history-section, .riddles-section {
+                padding: 20px;
+            }
+            
+            .notification-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Анимированный заголовок -->
+        <div class="title-container">
+            <h1 class="title">Новогодние Загадки</h1>
+            <p class="subtitle">Разгадай все загадки и встреть Новый год!</p>
+        </div>
+        
+        <!-- История Деда Мороза -->
+        <section class="history-section">
+            <h2 class="section-title">История Деда Мороза</h2>
+            <div class="history-content">
+                <p>Дед Мороз — главный сказочный персонаж на празднике Нового года, восточнославянский вариант рождественского дарителя. Создание канонического образа Деда Мороза как обязательного персонажа новогоднего — а не рождественского — праздника произошло в советское время и относится к концу 1930-х годов.</p>
+                <p>Прообразом Деда Мороза является <span class="history-highlight">славянское божество Карачун (или Мороз)</span> — повелитель зимних холодов. Со временем образ трансформировался: из сурового старика, который морозил всё вокруг, он превратился в доброго дарителя подарков.</p>
+                <p>Согласно легенде, Дед Мороз живёт в Великом Устюге, куда можно отправить письмо с новогодними пожеланиями. Передвигается он на санях, запряжённых тройкой лошадей, а помогает ему внучка <span class="history-highlight">Снегурочка</span>. В отличие от Санта-Клауса, Дед Мороз носит длинную шубу, валенки и шапку, а подарки кладёт под ёлку.</p>
+                <p>Каждый год Дед Мороз отправляется в путешествие по всей стране, чтобы поздравить детей и взрослых с Новым годом и исполнить самые заветные желания тех, кто хорошо себя вёл и верит в чудеса.</p>
+            </div>
+
+
+</section>
+        
+        <!-- Загадки -->
+        <section class="riddles-section">
+            <h2 class="section-title">Новогодние загадки</h2>
+            
+            <!-- Загадка 1 -->
+            <div class="riddle active" id="riddle1">
+                <div class="riddle-title">
+                    <span class="riddle-icon">❄️</span> Загадка 1
+                </div>
+                <p class="riddle-text">Без рук, без ног, а рисовать умеет. Что это?</p>
+                <div class="answers">
+                    <div class="answer" data-correct="false" data-riddle="1">Ветер</div>
+                    <div class="answer" data-correct="true" data-riddle="1">Мороз</div>
+                    <div class="answer" data-correct="false" data-riddle="1">Солнце</div>
+                </div>
+            </div>
+            
+            <!-- Загадка 2 -->
+            <div class="riddle" id="riddle2">
+                <div class="riddle-title">
+                    <span class="riddle-icon">🎄</span> Загадка 2
+                </div>
+                <p class="riddle-text">Зимой и летом одним цветом. Что это?</p>
+                <div class="answers">
+                    <div class="answer" data-correct="false" data-riddle="2">Снеговик</div>
+                    <div class="answer" data-correct="false" data-riddle="2">Сосулька</div>
+                    <div class="answer" data-correct="true" data-riddle="2">Ёлка</div>
+                </div>
+            </div>
+            
+            <!-- Загадка 3 -->
+            <div class="riddle" id="riddle3">
+                <div class="riddle-title">
+                    <span class="riddle-icon">🎁</span> Загадка 3
+                </div>
+                <p class="riddle-text">Пришёл без красок и без кисти и перекрасил все крыши. Кто это?</p>
+                <div class="answers">
+                    <div class="answer" data-correct="true" data-riddle="3">Зима</div>
+                    <div class="answer" data-correct="false" data-riddle="3">Художник</div>
+                    <div class="answer" data-correct="false" data-riddle="3">Дождь</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Уведомление о завершении -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">🎉</div>
+        <h2 class="notification-title">Поздравляем!</h2>
+        <p class="notification-text">Вы успешно разгадали все новогодние загадки! Теперь вы готовы встречать Новый год с чудесами и хорошим настроением!</p>
+        <p class="notification-text">С наступающим Новым годом!</p>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создаем снежинки
+            createSnowflakes();
+            
+            // Обработчики для ответов на загадки
+            const answers = document.querySelectorAll('.answer');
+            const riddles = document.querySelectorAll('.riddle');
+            const notification = document.getElementById('notification');
+            
+            // Массив для отслеживания правильных ответов
+            const correctAnswers = [false, false, false];
+            
+            answers.forEach(answer => {
+                answer.addEventListener('click', function() {
+                    const riddleIndex = parseInt(this.getAttribute('data-riddle')) - 1;
+                    const isCorrect = this.getAttribute('data-correct') === 'true';
+                    
+                    // Если уже отвечали на эту загадку, не разрешаем менять ответ
+                    if (correctAnswers[riddleIndex] !== false) return;
+                    
+                    // Анимация при выборе ответа
+                    this.classList.add('selected');
+                    
+                    // Помечаем ответ как правильный/неправильный
+
+
+if (isCorrect) {
+                        this.classList.add('correct');
+                        correctAnswers[riddleIndex] = true;
+                        
+                        // Переход к следующей загадке через 1 секунду
+                        setTimeout(() => {
+                            // Активируем следующую загадку
+                            if (riddleIndex < riddles.length - 1) {
+                                riddles[riddleIndex].classList.remove('active');
+                                riddles[riddleIndex + 1].classList.add('active');
+                                riddles[riddleIndex + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                            
+                            // Проверяем, все ли загадки разгаданы
+                            checkAllRiddlesSolved();
+                        }, 1000);
+                    } else {
+                        this.classList.add('wrong');
+                        correctAnswers[riddleIndex] = false;
+                    }
+                    
+                    // Отключаем все варианты ответов для этой загадки
+                    const currentRiddleAnswers = document.querySelectorAll(.answer[data-riddle="${riddleIndex + 1}"]);
+                    currentRiddleAnswers.forEach(ans => {
+                        ans.style.pointerEvents = 'none';
+                        
+                        // Показываем правильный ответ, если выбран неправильный
+                        if (ans.getAttribute('data-correct') === 'true' && !isCorrect) {
+                            setTimeout(() => {
+                                ans.classList.add('correct');
+                            }, 500);
+                        }
+                    });
+                });
+            });
+            
+            // Функция проверки, все ли загадки решены правильно
+            function checkAllRiddlesSolved() {
+                const allSolved = correctAnswers.every(answer => answer === true);
+                
+                if (allSolved) {
+                    // Показываем уведомление через 1.5 секунды
+                    setTimeout(() => {
+                        notification.classList.add('show');
+                        
+                        // Скрываем уведомление через 7 секунд
+                        setTimeout(() => {
+                            notification.classList.remove('show');
+                        }, 7000);
+                    }, 1500);
+                }
+            }
+            
+            // Функция создания снежинок
+            function createSnowflakes() {
+                const snowflakesContainer = document.body;
+                const snowflakeCount = 50;
+                
+                for (let i = 0; i < snowflakeCount; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.classList.add('snowflake');
+                    
+                    // Случайные параметры для снежинки
+                    const size = Math.random() * 10 + 5;
+                    const startPositionX = Math.random() * 100;
+                    const animationDuration = Math.random() * 10 + 10;
+                    const animationDelay = Math.random() * 5;
+                    const opacity = Math.random() * 0.7 + 0.3;
+                    
+                    // Устанавливаем стили
+                    snowflake.style.width = ${size}px;
+                    snowflake.style.height = ${size}px;
+                    snowflake.style.left = ${startPositionX}%;
+                    snowflake.style.opacity = opacity;
+                    snowflake.style.top = '-50px';
+                    
+                    // Анимация падения
+                    snowflake.style.animation = fall ${animationDuration}s linear ${animationDelay}s infinite;
+
+wyvak, [06.12.2025 06:07]
+// Добавляем снежинку на страницу
+                    snowflakesContainer.appendChild(snowflake);
+                }
+                
+                // Добавляем стили для анимации падения
+                const style = document.createElement('style');
+                style.textContent = 
+                    @keyframes fall {
+                        0% {
+                            transform: translateY(-50px) rotate(0deg);
+                        }
+                        100% {
+                            transform: translateY(calc(100vh + 50px)) rotate(360deg);
+                        }
+                    }
+                ;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+</html>
